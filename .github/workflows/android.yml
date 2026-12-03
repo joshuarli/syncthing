@@ -16,7 +16,7 @@ defaults:
 jobs:
   preflight:
     name: Validate release ref
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
     outputs:
@@ -40,7 +40,7 @@ jobs:
   build:
     name: Build and sign APK
     needs: preflight
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 60
     permissions:
       contents: write
