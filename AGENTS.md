@@ -11,7 +11,7 @@ the toolchain means editing `go.mod` only. Verify with `go build ./cmd/syncthing
 
 ## Prereleases
 
-Prereleases follow the repomod native binary contract (see `~/d/repomod/docs/tagging.md`).
+Prereleases follow the repomod native binary contract (see `~/repos/laputa-systems/stuff/docs/policy-development.md` and `~/repos/laputa-systems/stuff/docs/tagging.md`).
 The workflow is `.github/workflows/prerelease.yml`. Catalog tags for this repo
 should be `tool`, `fork`, `go`.
 
@@ -50,7 +50,7 @@ Contract properties, all load-bearing:
 - Tag `release-${{ github.sha }}` is created at the triggering commit through
   the GitHub API, and `gh release create` passes `--verify-tag --prerelease`.
 - Only `actions/checkout`, `actions/setup-go`, `actions/upload-artifact`,
-  `actions/download-artifact` at their `~/d/repomod/actions.toml` pins.
+  `actions/download-artifact` at their `~/repos/laputa-systems/stuff/fleet/policy/actions.toml` pins.
 
 Cut a prerelease by dispatching the workflow on `main`. Never retag; the
 release job aborts if the tag exists.
@@ -144,7 +144,7 @@ that is out of scope. Disable it via configuration instead:
 - `make test` runs the standard short Go suite through `build.go`.
 - `make clean` removes the root `./syncthing` binary from local builds. It refuses symlinks and directories at that path.
 - `go build ./cmd/syncthing` after toolchain or dependency changes.
-- `pinact lint --profile=default --format=json --catalog ~/d/repomod/actions.toml -- .github/workflows/prerelease.yml`
+- `pinact lint --profile=default --format=json --catalog ~/repos/laputa-systems/stuff/fleet/policy/actions.toml -- .github/workflows/prerelease.yml`
   must return `[]`.
 - Cross-compile check: `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath
   -o /tmp/st-check ./cmd/syncthing` (needs `go generate ./lib/api/auto/` first);
